@@ -185,7 +185,3 @@ Este MVP demuestra habilidades clave para posiciones **Senior/Principal**:
 2. **IA aplicada**: RAG, embeddings, cosine similarity — conceptos transferibles a Python/Node.js
 3. **Arquitectura**: Pipeline de datos, separación de concerns, código preparado para escalar
 4. **E-commerce ready**: Base para chatbot de soporte, generación de descripciones, búsqueda semántica
-
----
-
-*Proyecto portfolio — Sebastián Colombini. Construido como parte de estrategia de marca personal "PHP + IA aplicada".*

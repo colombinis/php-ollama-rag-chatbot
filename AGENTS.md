@@ -1,6 +1,6 @@
 # Repository: php-ollama-rag-chatbot
 
-MVP chatbot with RAG (Retrieval Augmented Generation) using plain PHP 8.1+ + Ollama. Zero framework dependencies — no Laravel, no Composer packages at runtime. Uses raw `curl_*` for HTTP, PDO+SQLite for vector storage, and PHP's built-in server. Part of portfolio brand "PHP + IA aplicada".
+MVP chatbot with RAG (Retrieval Augmented Generation) using plain PHP 8.1+ + Ollama. Zero framework dependencies — no Laravel, no Composer packages at runtime. Uses raw `curl_*` for HTTP, PDO+SQLite for vector storage, and PHP's built-in server.
 
 ## Quick Start
 
