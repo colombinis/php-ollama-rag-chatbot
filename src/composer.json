@@ -1,0 +1,20 @@
+{
+    "name": "sebastian/php-ollama-rag-chatbot",
+    "description": "RAG chatbot built with vanilla PHP + Ollama. Demonstrate how to integrate local LLMs into a PHP application for intelligent support conversations.",
+    "type": "project",
+    "require": {
+        "php": "^8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "scripts": {
+        "setup": "composer install --no-interaction",
+        "serve": "php -S localhost:8000 -t public",
+        "dev": "php -S localhost:8000 -t public",
+        "ingest": "php ingest.php",
+        "reset": "php ingest.php && echo '✅ Knowledge base re-ingested. Visit http://localhost:8000'"
+    }
+}

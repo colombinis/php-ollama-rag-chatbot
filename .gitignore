@@ -1,0 +1,20 @@
+# Dependencies
+vendor/
+
+# Auto-created SQLite vector store
+src/database/vectors.sqlite
+
+# Environment
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/settings.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Composer
+composer.lock

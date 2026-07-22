@@ -1,0 +1,15 @@
+services:
+  php8:
+    extra_hosts:
+    - "host.docker.internal:host-gateway"
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile_php8cli
+    entrypoint: ["php", "-S", "0.0.0.0:8000", "-t", "/app/public"]
+    environment:
+      - OLLAMA_MOCK=false
+    volumes:
+      - ./src/:/app/
+    # ports:
+    #   - "8000:8000"
+    network_mode: "host"
