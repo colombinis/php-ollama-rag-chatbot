@@ -1,7 +1,7 @@
 services:
   php8:
     extra_hosts:
-    - "host.docker.internal:host-gateway"
+      - "host.docker.internal:host-gateway"
     build:
       context: .
       dockerfile: ./docker/Dockerfile_php8cli
@@ -13,3 +13,15 @@ services:
     # ports:
     #   - "8000:8000"
     network_mode: "host"
+  ollama:
+    image: ollama/ollama
+    container_name: ollama
+    volumes:
+      - ollama:/root/.ollama
+      - ./docker/ollama-entrypoint.sh:/ollama-entrypoint.sh
+    ports:
+      - "11434:11434"
+    entrypoint: ["/ollama-entrypoint.sh"]
+    restart: unless-stopped
+volumes:
+  ollama:

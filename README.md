@@ -1,15 +1,26 @@
 # 🧠 Ollama RAG Chatbot (PHP)
 
-**PHP + IA Aplicada** — MVP de Retrieval Augmented Generation con Ollama, escrito en PHP puro (sin framework).
+**RAG Chatbot en PHP puro** — PoC de Retrieval Augmented Generation con Ollama, sin framework.
 
 [![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php)](https://php.net)
 [![Ollama](https://img.shields.io/badge/Ollama-local-19a974?logo=ollama)](https://ollama.ai)
 [![SQLite](https://img.shields.io/badge/SQLite-vector--store-003B57?logo=sqlite)](https://sqlite.org)
-[![Licencia](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 
 ## 📋 Descripción
 
-Chatbot con **RAG (Retrieval Augmented Generation)** que integra un LLM local (Ollama) en una aplicación PHP. Pipeline completo:
+### ¿Qué es?
+
+Un chatbot que usa **RAG (Retrieval Augmented Generation)** para responder preguntas usando un LLM local (Ollama) en una aplicación PHP pura, sin dependencias de framework. Los documentos se indexan como vectores en SQLite y se recuperan por similitud coseno para contextualizar las respuestas.
+
+### ¿Para qué sirve?
+
+| Caso de uso | Descripción |
+|-------------|-------------|
+| **Chatbot de soporte** | Responde consultas frecuentes de clientes usando un catálogo de productos personalizado. Libera al equipo de WhatsApp para tareas de mayor valor. |
+| **Búsqueda semántica** | Encuentra productos relacionados según la **intención del usuario**, no por keywords. "Algo para usar cuando hace frío" devuelve abrigos, no resultados vacíos. |
+| **Aprendizaje guiado** | Responde preguntas sobre material de estudio en plataformas LMS, filtrando mensajes que necesitan intervención humana. |
+
+### Pipeline RAG
 
 ```
 Pregunta → Embedding (nomic-embed-text) → Búsqueda semántica (cosine similarity)
@@ -63,6 +74,14 @@ sequenceDiagram
     PHP->>LLM: POST /api/chat (prompt + contexto)
     LLM-->>PHP: Respuesta generada
     PHP-->>User: Respuesta + fuentes
+```
+
+## 📸 Demo
+
+<!-- Reemplazar con screenshot o GIF del chat funcionando -->
+<!-- Sugerencias: GIF del chat interactuando, screenshot de la UI con una pregunta/respuesta -->
+```
+[ Captura del chat en acción ]
 ```
 
 ## ⚡ Requisitos
@@ -169,19 +188,13 @@ Para personalizar:
 ## 🔄 Roadmap
 
 ### Fase 1 — Demo (actual)
-- Mock mode funcional sin dependencias externas
-- Pipeline RAG completo con Ollama
+- [x] Mock mode funcional sin dependencias externas
+- [x] Pipeline RAG completo con Ollama
+- [x] UI del chat con PHP vanilla
+- [x] Docker compose
 
 ### Fase 2 — Producción
-- PostgreSQL + pgvector en lugar de SQLite
-- OpenAI API como fallback cuando Ollama no está disponible
-- Rate limiting, logging, monitoreo
-
-## 💼 Por qué este proyecto?
-
-Este MVP demuestra habilidades clave para posiciones **Senior/Principal**:
-
-1. **PHP moderno**: Servicios, patrones limpios, arquitectura desacoplada
-2. **IA aplicada**: RAG, embeddings, cosine similarity — conceptos transferibles a Python/Node.js
-3. **Arquitectura**: Pipeline de datos, separación de concerns, código preparado para escalar
-4. **E-commerce ready**: Base para chatbot de soporte, generación de descripciones, búsqueda semántica
+- [ ] PostgreSQL + pgvector en lugar de SQLite
+- [ ] OpenAI API como fallback cuando Ollama no está disponible
+- [ ] Rate limiting, logging, monitoreo
+- [ ] Tests unitarios con PHPUnit
