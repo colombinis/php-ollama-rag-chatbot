@@ -13,6 +13,7 @@ class OllamaClient
     private string $model;
     private string $embeddingModel;
     private bool $mock;
+    private int $timeout;
 
     public function __construct()
     {
@@ -21,6 +22,15 @@ class OllamaClient
         $this->model = $config['model'];
         $this->embeddingModel = $config['embedding_model'];
         $this->mock = $config['mock']===true;
+        $timeout = $config['timeout'] ?? 60;
+        if (is_string($timeout)) {
+            if (preg_match('/^(\d+)s$/i', trim($timeout), $m)) {
+                $timeout = (int) $m[1];
+            } else {
+                $timeout = (int) $timeout;
+            }
+        }
+        $this->timeout = (int) $timeout;
     }
 
     /**
@@ -91,7 +101,7 @@ class OllamaClient
             CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => $payload,
             CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-            CURLOPT_TIMEOUT => 60,
+            CURLOPT_TIMEOUT => $this->timeout,
         ]);
         $response = curl_exec($ch);
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);

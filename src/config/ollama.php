@@ -13,4 +13,6 @@ return [
     'mock' => env('OLLAMA_MOCK', filter_var(env('OLLAMA_MOCK') ?? true, FILTER_VALIDATE_BOOLEAN)),
     'temperature' => 0.5,
     'max_tokens' => 512,
+    // Request timeout (seconds). Can be set as number or with 's' suffix, e.g. '300s'.
+    'timeout' => env('OLLAMA_CLIENT_TIMEOUT', env('OLLAMA_REQUEST_TIMEOUT', 60)),
 ];

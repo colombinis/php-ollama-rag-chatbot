@@ -78,11 +78,7 @@ sequenceDiagram
 
 ## 📸 Demo
 
-<!-- Reemplazar con screenshot o GIF del chat funcionando -->
-<!-- Sugerencias: GIF del chat interactuando, screenshot de la UI con una pregunta/respuesta -->
-```
-[ Captura del chat en acción ]
-```
+![PHP + Ollama RAG Chatbot Demo](docs/demo_680.gif)
 
 ## ⚡ Requisitos
 
